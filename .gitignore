@@ -1,0 +1,28 @@
+
+# Dependencies
+node_modules/
+Server/node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+Server/.env
+Server/.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# System files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Uploaded files
+Server/uploads/*
+!Server/uploads/.gitkeep
+
+# Admin setup scripts - keep private
+Server/create-admin.js
+Server/reset-admin-password.js

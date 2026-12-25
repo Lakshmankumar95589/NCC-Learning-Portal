@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCC Study Material</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f1;
+            color: #263323;
+        }
+
+        header {
+            background: #263d27;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #e6c45c;
+        }
+
+        .back-btn {
+            background: #dfbd50;
+            color: #263323;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: #263d27;
+            margin-bottom: 10px;
+        }
+
+        .chapter-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .chapter {
+            background: white;
+            padding: 23px;
+            border-radius: 10px;
+            border-left: 5px solid #d9b84b;
+            box-shadow: 0 3px 12px #0000000c;
+        }
+
+        .chapter h3 {
+            color: #263d27;
+            margin-bottom: 10px;
+        }
+
+        .chapter p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .read-btn {
+            background: #315332;
+            color: white;
+            border: none;
+            padding: 10px 17px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>NCC Learning Portal</h2>
+    <button class="back-btn" onclick="goBack()">Dashboard</button>
+</header>
+
+<main class="container">
+
+    <section class="heading">
+        <h1>Study Material</h1>
+        <p id="certificateHeading">Loading certificate...</p>
+    </section>
+
+    <section class="chapter-list" id="chapterList">
+        <p>Loading chapters...</p>
+    </section>
+
+</main>
+
+<script>
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        window.location.href = "login.html";
+    }
+
+    async function loadChapters() {
+
+        try {
+
+            const response = await fetch("/api/study", {
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Unable to load chapters");
+            }
+
+            document.getElementById("certificateHeading").textContent =
+                "NCC Certificate " + result.certificate_type +
+                " | " + result.total_chapters + " Chapters Available";
+
+            const chapterList = document.getElementById("chapterList");
+
+            chapterList.innerHTML = "";
+
+            if (result.materials.length === 0) {
+                chapterList.innerHTML =
+                    '<div class="empty">No chapters available yet.</div>';
+                return;
+            }
+
+            result.materials.forEach(chapter => {
+
+                const card = document.createElement("div");
+
+                card.className = "chapter";
+
+                const title = document.createElement("h3");
+                title.textContent =
+                    "Chapter " + chapter.chapter_number +
+                    ": " + chapter.chapter_title;
+
+                const preview = document.createElement("p");
+                preview.textContent =
+                    chapter.chapter_content.substring(0, 130) + "...";
+
+                const button = document.createElement("button");
+                button.className = "read-btn";
+                button.textContent = "Read Chapter";
+
+                button.addEventListener("click", () => {
+                    window.location.href =
+                        "read-chapter.html?id=" + chapter.id;
+                });
+
+                card.appendChild(title);
+                card.appendChild(preview);
+                card.appendChild(button);
+
+                chapterList.appendChild(card);
+
+            });
+
+        } catch (error) {
+
+            alert("Unable to load study material. Please login again.");
+
+            localStorage.removeItem("token");
+            localStorage.removeItem("student");
+
+            window.location.href = "login.html";
+
+        }
+    }
+
+    function goBack() {
+        window.location.href = "dashboard.html";
+    }
+
+    loadChapters();
+
+</script>
+
+</body>
+</html>

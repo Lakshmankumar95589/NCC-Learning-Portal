@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCC Mock Test History</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5ef;
+            color: #263322;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            background: #263c25;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #0000000d;
+        }
+
+        .card h3 {
+            color: #718064;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 26px;
+            font-weight: bold;
+            color: #304b2b;
+        }
+
+        .history-box {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .history-box h2 {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #e5e9e1;
+            text-align: left;
+        }
+
+        th {
+            background: #edf1e8;
+            color: #304b2b;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #718064;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #304b2b;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .header {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Mock Test History</h1>
+        <p>View your previous NCC mock test performance</p>
+    </div>
+
+    <div class="summary">
+        <div class="card">
+            <h3>Total Tests</h3>
+            <p id="totalTests">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Average Percentage</h3>
+            <p id="averagePercentage">0%</p>
+        </div>
+
+        <div class="card">
+            <h3>Best Score</h3>
+            <p id="bestScore">0</p>
+        </div>
+    </div>
+
+    <div class="history-box">
+        <h2>Previous Test Results</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Certificate</th>
+                    <th>Chapter</th>
+                    <th>Attempted</th>
+                    <th>Correct</th>
+                    <th>Wrong</th>
+                    <th>Score</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+
+            <tbody id="historyTable">
+                <tr>
+                    <td colspan="8" class="empty">Loading History...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <a href="dashboard.html" class="back-btn">Back to Dashboard</a>
+
+</div>
+
+<script src="../js/mock-history.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCC Learning Portal | Student Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f1;
+            color: #263323;
+        }
+
+        .navbar {
+            background: #263d27;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #e6c45c;
+        }
+
+        .logout-btn {
+            background: #dfbd50;
+            color: #263323;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 35px 20px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #263d27, #466344);
+            color: white;
+            padding: 35px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #e0e8dc;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+            color: #263d27;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 3px 15px #0000000d;
+        }
+
+        .profile-card h2 {
+            margin-bottom: 20px;
+            color: #263d27;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 22px;
+        }
+
+        .profile-item p {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .profile-item h3 {
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border-bottom: 4px solid #d9b84b;
+            box-shadow: 0 3px 15px #0000000d;
+            transition: 0.3s;
+            
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card .icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #263d27;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #777;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .certificate {
+            display: inline-block;
+            background: #e9f0e5;
+            color: #315332;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .status {
+            margin-top: 20px;
+            color: #d9b84b;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 16px 4%;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">NCC Learning Portal</div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>Welcome, <span id="studentName">Student</span>!</h1>
+            <p>Continue your NCC certificate preparation and achieve your goals.</p>
+            <div class="status">★ DISCIPLINE • UNITY • SERVICE</div>
+        </section>
+
+        <h2 class="section-title">My Profile</h2>
+
+        <section class="profile-card">
+
+            <h2>Student Information</h2>
+
+            <div class="profile-grid">
+
+                <div class="profile-item">
+                    <p>Full Name</p>
+                    <h3 id="fullName">Loading...</h3>
+                </div>
+
+                <div class="profile-item">
+                    <p>Email Address</p>
+                    <h3 id="email">Loading...</h3>
+                </div>
+
+                <div class="profile-item">
+                    <p>Mobile Number</p>
+                    <h3 id="mobile">Loading...</h3>
+                </div>
+
+                <div class="profile-item">
+                    <p>NCC Certificate</p>
+                    <span class="certificate" id="certificate">Loading...</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Student Performance Section -->
+<h2 class="section-title">My Performance</h2>
+
+<section class="cards performance-cards">
+
+    <div class="card">
+        <div class="icon">📝</div>
+        <h3>Total Mock Tests</h3>
+        <p id="totalTests">0 Tests Attempted</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">📈</div>
+        <h3>Average Percentage</h3>
+        <p id="averagePercentage">0%</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">🏆</div>
+        <h3>Best Performance</h3>
+        <p id="bestPercentage">0%</p>
+    </div>
+
+</section>
+
+<section class="profile-card" style="margin-top:30px;">
+
+    <h2>Recent Test Results</h2>
+
+    <div style="overflow-x:auto;">
+
+        <table style="width:100%; border-collapse:collapse; min-width:500px;">
+
+            <thead>
+                <tr style="background:#edf1e8;">
+                    <th style="padding:13px;text-align:left;">Chapter</th>
+                    <th style="padding:13px;text-align:left;">Score</th>
+                    <th style="padding:13px;text-align:left;">Percentage</th>
+                    <th style="padding:13px;text-align:left;">Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="recentResults">
+                <tr>
+                    <td colspan="4" style="padding:20px;text-align:center;">
+                        Loading Results...
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+        <h2 class="section-title">Learning Resources</h2>
+
+        <section class="cards">
+
+    <a href="study-material.html" class="card">
+        <div class="icon">📚</div>
+        <h3>Study Material</h3>
+        <p>Read chapter-wise NCC study material online.</p>
+    </a>
+
+    <a href="mock-chapters.html" class="card">
+    <div class="icon">📝</div>
+    <h3>Chapter-wise Mock Tests</h3>
+    <p>Select any chapter and attempt all its questions in random order.</p>
+    </a>
+
+    <a href="mock-chapters.html" class="card">
+        <div class="icon">❓</div>
+        <h3>Chapter-wise MCQs</h3>
+        <p>Practice chapter-wise multiple-choice questions.</p>
+    </a>
+
+    <a href="mock-history.html" class="card">
+        <div class="icon">📊</div>
+        <h3>My Progress</h3>
+        <p>Track your previous test scores and performance.</p>
+    </a>
+
+</section>
+
+    </main>
+
+    <footer>
+        © 2026 NCC Learning Portal | All Rights Reserved
+    </footer>
+
+    <script>
+// Check Login
+const token = localStorage.getItem("token");
+
+if (!token) {
+    window.location.href = "login.html";
+}
+
+// Load Student Profile
+async function loadProfile() {
+    try {
+        const response = await fetch("/api/auth/profile", {
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error("Profile loading failed");
+        }
+
+        const student = result.student;
+
+        document.getElementById("studentName").textContent =
+            student.full_name;
+
+        document.getElementById("fullName").textContent =
+            student.full_name;
+
+        document.getElementById("email").textContent =
+            student.email;
+
+        document.getElementById("mobile").textContent =
+            student.mobile;
+
+        document.getElementById("certificate").textContent =
+            "NCC Certificate " + student.certificate_type;
+
+    } catch (error) {
+        alert("Session expired. Please login again.");
+
+        localStorage.removeItem("token");
+        localStorage.removeItem("student");
+
+        window.location.href = "login.html";
+    }
+}
+
+// Load Student Performance
+async function loadPerformance() {
+    const recentResults = document.getElementById("recentResults");
+
+    try {
+        const headers = {
+            "Authorization": "Bearer " + token
+        };
+
+        const [historyResponse, chapterResponse] =
+            await Promise.all([
+                fetch("/api/mock/history", { headers }),
+                fetch("/api/mock/chapters", { headers })
+            ]);
+
+        const historyData = await historyResponse.json();
+        const chapterData = await chapterResponse.json();
+
+        if (!historyResponse.ok || !historyData.success) {
+            throw new Error("Unable to load test history");
+        }
+
+        if (!chapterResponse.ok || !chapterData.success) {
+            throw new Error("Unable to load chapter details");
+        }
+
+        const history = historyData.history || [];
+
+        // Create Chapter Name Map
+        const chapterMap = {};
+
+        (chapterData.chapters || []).forEach(chapter => {
+            chapterMap[chapter.chapter_id] = chapter.chapter_title;
+        });
+
+        // Total Tests
+        document.getElementById("totalTests").textContent =
+            history.length + " Tests Attempted";
+
+        // Average Percentage
+        const average = history.length
+            ? history.reduce(
+                (sum, item) => sum + Number(item.percentage || 0), 0
+              ) / history.length
+            : 0;
+
+        document.getElementById("averagePercentage").textContent =
+            average.toFixed(2) + "%";
+
+        // Best Percentage
+        const best = history.length
+            ? Math.max(
+                ...history.map(item => Number(item.percentage || 0))
+              )
+            : 0;
+
+        document.getElementById("bestPercentage").textContent =
+            best.toFixed(2) + "%";
+
+        // Recent Results
+        recentResults.innerHTML = "";
+
+        if (history.length === 0) {
+            recentResults.innerHTML = `
+                <tr>
+                    <td colspan="4" style="padding:20px;text-align:center;">
+                        No Test Results Available Yet.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        // Show Latest 5 Tests
+        history.slice(0, 5).forEach(item => {
+            const row = document.createElement("tr");
+
+            const chapterName =
+                chapterMap[item.chapter_id] ||
+                "Chapter " + item.chapter_id;
+
+            const date = item.created_at
+                ? new Date(item.created_at).toLocaleDateString("en-IN")
+                : "N/A";
+
+            const values = [
+                chapterName,
+                item.score + "/" + item.total_questions,
+                Number(item.percentage).toFixed(2) + "%",
+                date
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value ?? "N/A";
+                cell.style.padding = "13px";
+                cell.style.borderBottom = "1px solid #e5e9e1";
+                row.appendChild(cell);
+            });
+
+            recentResults.appendChild(row);
+        });
+
+    } catch (error) {
+        console.error("Dashboard Performance Error:", error);
+
+        recentResults.innerHTML = `
+            <tr>
+                <td colspan="4" style="padding:20px;text-align:center;">
+                    Unable to load performance data.
+                </td>
+            </tr>
+        `;
+    }
+}
+
+// Logout
+function logout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("student");
+    window.location.href = "login.html";
+}
+
+// Start Dashboard
+if (token) {
+    loadProfile();
+    loadPerformance();
+}
+
+</script>
+</body>
+</html>

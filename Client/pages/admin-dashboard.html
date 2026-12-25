@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCC Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f5ef;
+            color: #263322;
+        }
+
+        header {
+            background: #263f2a;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #e0bd57;
+        }
+
+        .logout {
+            background: #d8b64f;
+            color: #263322;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 30px 5%;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+            border-left: 5px solid #c6a33c;
+        }
+
+        .card h3 {
+            color: #66705e;
+            font-size: 15px;
+        }
+
+        .card p {
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 12px;
+            color: #304b2b;
+        }
+
+        .section {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 25px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e5e9e1;
+        }
+
+        th {
+            background: #304b2b;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f7f1;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>NCC Management</h2>
+    <button class="logout" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+    <h1>Admin Dashboard</h1>
+    <p>Student Management & Portal Overview</p>
+
+    <div class="stats">
+
+        <div class="card">
+            <h3>Total Registered Students</h3>
+            <p id="totalStudents">Loading...</p>
+        </div>
+
+        <div class="card">
+            <h3>A Certificate Students</h3>
+            <p id="aStudents">Loading...</p>
+        </div>
+
+        <div class="card">
+            <h3>B Certificate Students</h3>
+            <p id="bStudents">Loading...</p>
+        </div>
+
+        <div class="card">
+            <h3>C Certificate Students</h3>
+            <p id="cStudents">Loading...</p>
+        </div>
+
+    </div>
+
+    <div class="stats">
+
+        <div class="card">
+            <h3>Students Who Studied</h3>
+            <p id="studiedStudents">Coming Soon</p>
+        </div>
+
+        <div class="card">
+            <h3>Students Who Attempted Tests</h3>
+            <p id="testStudents">Loading...</p>
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Registered Students</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Certificate</th>
+                    <th>Registration Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentTable">
+                <tr>
+                    <td colspan="6">Loading students...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<script src="../js/admin-dashboard.js"></script>
+
+</body>
+</html>

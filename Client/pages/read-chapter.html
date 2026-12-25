@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read Chapter | NCC Learning Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f1;
+            color: #263323;
+        }
+
+        header {
+            background: #263d27;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #e6c45c;
+        }
+
+        .back-btn {
+            background: #dfbd50;
+            color: #263323;
+            padding: 10px 17px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .reader {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #0000000d;
+            min-height: 350px;
+        }
+
+        .label {
+            display: inline-block;
+            background: #e9f0e5;
+            color: #315332;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .reader h1 {
+            color: #263d27;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .content {
+            color: #444;
+            font-size: 17px;
+            line-height: 1.9;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+        }
+
+        @media(max-width: 600px) {
+            .reader {
+                padding: 22px;
+            }
+
+            .reader h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>NCC Learning Portal</h2>
+    <button class="back-btn" onclick="goBack()">Back to Chapters</button>
+</header>
+
+<main class="container">
+
+    <article class="reader">
+
+        <div class="label" id="certificate">Loading...</div>
+
+        <h1 id="chapterTitle">Loading Chapter...</h1>
+
+        <div class="content" id="chapterContent">
+            Please wait while chapter loads...
+        </div>
+
+    </article>
+
+</main>
+
+<script>
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        window.location.href = "login.html";
+    }
+
+    async function loadChapter() {
+
+        try {
+
+            const params = new URLSearchParams(window.location.search);
+            const chapterId = params.get("id");
+
+            if (!chapterId || !/^\d+$/.test(chapterId)) {
+                throw new Error("Invalid chapter ID");
+            }
+
+            const response = await fetch(
+                "/api/study/" + chapterId,
+                {
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    }
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Chapter not found");
+            }
+
+            const chapter = result.material;
+
+            document.getElementById("certificate").textContent =
+                "NCC Certificate " + chapter.certificate_type;
+
+            document.getElementById("chapterTitle").textContent =
+                "Chapter " + chapter.chapter_number +
+                ": " + chapter.chapter_title;
+
+            document.getElementById("chapterContent").textContent =
+                chapter.chapter_content || "Content not available.";
+
+        } catch (error) {
+
+            document.getElementById("chapterTitle").textContent =
+                "Unable to Load Chapter";
+
+            document.getElementById("chapterContent").textContent =
+                error.message;
+
+        }
+    }
+
+    function goBack() {
+        window.location.href = "study-material.html";
+    }
+
+    loadChapter();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCC Mock Test</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5ef;
+            color: #263322;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000012;
+        }
+
+        .header {
+            background: #263c25;
+            color: white;
+            padding: 20px;
+            border-radius: 9px;
+            margin-bottom: 22px;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+        }
+
+        .progress {
+            background: #e4e9df;
+            height: 9px;
+            border-radius: 10px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        #progressBar {
+            height: 100%;
+            width: 0%;
+            background: #d6ae42;
+            transition: width .3s;
+        }
+
+        #questionNumber {
+            color: #718064;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        #questionText {
+            font-size: 21px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            display: block;
+            padding: 14px;
+            border: 1px solid #d9dfd4;
+            border-radius: 8px;
+            margin: 12px 0;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #f2f5ed;
+        }
+
+        .option input {
+            margin-right: 10px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 12px 22px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        #previousBtn {
+            background: #e5e9e1;
+        }
+
+        #nextBtn, #submitBtn {
+            background: #304b2b;
+            color: white;
+        }
+
+        button:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        #result {
+            display: none;
+            text-align: center;
+            padding: 30px 10px;
+        }
+
+        #score {
+            font-size: 35px;
+            color: #304b2b;
+            margin: 18px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 17px;
+                margin: 10px auto;
+            }
+
+            #questionText {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>NCC Online Mock Test</h1>
+        <p>B Certificate | Weapon Training</p>
+
+        <div class="progress">
+            <div id="progressBar"></div>
+        </div>
+    </div>
+
+    <div id="testArea">
+        <p id="questionNumber">Loading Questions...</p>
+        <h2 id="questionText"></h2>
+
+        <div id="options"></div>
+
+        <div class="buttons">
+            <button id="previousBtn" onclick="previousQuestion()">
+                Previous
+            </button>
+
+            <button id="nextBtn" onclick="nextQuestion()">
+                Next
+            </button>
+
+            <button id="submitBtn" onclick="submitTest()" hidden>
+                Submit Test
+            </button>
+        </div>
+    </div>
+
+    <div id="result">
+        <h2>Test Completed!</h2>
+        <div id="score"></div>
+        <p id="percentage"></p>
+    </div>
+
+</div>
+
+<script src="../js/mock-test.js"></script>
+
+</body>
+</html>
